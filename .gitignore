@@ -1,0 +1,81 @@
+# dunnite-ops .gitignore
+# Niklas asked me to "just commit everything" — no Niklas. no.
+# last updated ~june 2026, probably needs more entries tbh
+
+# --- build artifacts ---
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# --- secrets / keys — NEVER commit these, Reza ---
+.env
+.env.local
+.env.*.local
+*.env
+config/secrets.yaml
+config/secrets.json
+secrets/
+credentials/
+
+# ключи детонатора — это серьёзно, не коммитить
+*.dkey
+*.det_key
+detonator_keys/
+blast_keys/
+site_auth_tokens/
+
+# --- local blast logs (raw, unaudited — compliance will lose their minds) ---
+logs/
+*.blast.log
+*.fume_raw
+blast_sessions/local/
+post_blast/unreviewed/
+# TODO: figure out if archived logs need to go in here too (#441)
+
+# --- detonator config / timing files ---
+*.timing
+*.initseq
+*.det_profile
+seq_configs/local/
+
+# --- IDE / editor garbage ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- test outputs ---
+test_output/
+*.test_blast
+coverage/
+.coverage
+htmlcov/
+
+# --- local DB / state ---
+*.sqlite
+*.db
+local_state/
+.dunnite_cache/
+
+# node stuff (the dashboard ui, don't ask why we have node in a quarry app)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- misc ---
+# waarom is dit hier, geen idee meer
+*.tmp
+*.bak
+scratch/
+personal_notes/
+# CR-2291 — lena said to add pdf exports here but idk if that breaks the audit trail
+# *.pdf
